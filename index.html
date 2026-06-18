@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Fragrance</title>
+  <meta name="description" content="Urban Fragrance crafts premium-inspired scents at honest prices. Discover designer-grade Eau De Parfum for just 239 pesos." />
+  <link rel="icon" href="assets/logo.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#1a0f08',
+            'espresso-2': '#241509',
+            gold: '#e8b563',
+            'gold-soft': '#f0cd8f',
+            'gold-deep': '#a9741f',
+            cream: '#f6ecd9',
+            'cream-dim': '#cdbfa6',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+            script: ['Caveat', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #1a0f08;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(232,181,99,0.10), transparent 45%),
+        radial-gradient(circle at 90% 100%, rgba(232,181,99,0.06), transparent 40%);
+      background-attachment: fixed;
+    }
+    /* subtle grain */
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    /* nav link hover + active underline */
+    .nav-link { position: relative; padding-bottom: 2px; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      height: 2px; width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e8b563, #f0cd8f);
+      transition: width .28s ease;
+    }
+    .nav-link:hover::after, .nav-link.is-active::after { width: 100%; }
+    .nav-link.is-active { color: #e8b563; }
+    /* nav pill condenses on scroll */
+    #nav .nav-pill { transition: padding .3s ease, background-color .3s ease, box-shadow .3s ease; }
+    #nav.scrolled .nav-pill {
+      background: rgba(26,15,8,0.96);
+      padding-top: .4rem; padding-bottom: .4rem;
+      box-shadow: 0 12px 40px -8px rgba(0,0,0,0.6);
+    }
+
+    /* textured warm card (Why Urban) */
+    .tex-card {
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(150deg, #fbf3e2 0%, #f1e2c5 55%, #ecdcbc 100%);
+    }
+    .tex-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.6'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .tex-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 22px; right: 22px;
+      height: 3px;
+      border-radius: 0 0 99px 99px;
+      background: linear-gradient(90deg, transparent, #e8b563, transparent);
+    }
+
+    .title-underline::after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e8b563, #f0cd8f);
+    }
+    /* scent bar fill animation */
+    .scent-fill { width: 0; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+    .scent-row.in .scent-fill { width: var(--w); }
+
+    ::-webkit-scrollbar { width: 11px; height: 11px; }
+    ::-webkit-scrollbar-track { background: #1a0f08; }
+    ::-webkit-scrollbar-thumb { background: #6b4a23; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e8b563; }
+    html { scrollbar-color: #6b4a23 #1a0f08; }
+  </style>
+</head>
+
+<body class="grain font-sans text-cream antialiased selection:bg-gold selection:text-espresso">
+
+  <!-- ============ NAV (desktop floating pill) ============ -->
+  <header id="nav" class="hidden lg:block fixed top-5 inset-x-0 z-50">
+    <nav class="max-w-3xl mx-auto px-5">
+      <div class="nav-pill flex items-center justify-between gap-8 rounded-full bg-espresso/80 backdrop-blur-md border border-gold/20 shadow-2xl shadow-black/40 pl-4 pr-6 py-3">
+        <a href="#top" class="flex items-center gap-3 shrink-0">
+          <img src="assets/logo.jpg" alt="Urban Fragrance logo" class="h-9 w-9 rounded-full object-cover ring-1 ring-gold/40" />
+          <span class="font-display text-lg tracking-wide text-gold">URBAN<span class="text-cream-dim font-sans text-[10px] tracking-[0.3em] ml-2">FRAGRANCE</span></span>
+        </a>
+        <div class="flex items-center gap-8 text-sm tracking-wide text-cream-dim">
+          <a href="#top" class="nav-link hover:text-gold transition" data-spy="top">Home</a>
+          <a href="#collection" class="nav-link hover:text-gold transition" data-spy="collection">Collection</a>
+          <a href="#why" class="nav-link hover:text-gold transition" data-spy="why">Why Urban</a>
+          <a href="#contact" class="nav-link hover:text-gold transition" data-spy="contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ NAV (mobile hamburger + slideover) ============ -->
+  <button id="hamburger" aria-label="Open menu"
+    class="lg:hidden fixed top-4 left-4 z-50 w-12 h-12 rounded-full bg-espresso/90 backdrop-blur ring-1 ring-gold/40 shadow-xl flex items-center justify-center text-gold">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+
+  <!-- backdrop -->
+  <div id="nav-backdrop" data-close-slideover class="lg:hidden fixed inset-0 z-50 bg-[rgba(26,15,8,0.55)] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- slideover panel -->
+  <aside id="slideover"
+    class="lg:hidden fixed top-0 left-0 z-50 h-full w-[86%] max-w-[340px] bg-cream text-espresso shadow-2xl flex flex-col -translate-x-full transition-transform duration-300">
+    <div class="flex items-start justify-between gap-3 p-5 border-b border-espresso/10">
+      <a href="#top" data-close-slideover class="flex items-center gap-3">
+        <img src="assets/logo.jpg" alt="Urban Fragrance logo" class="h-11 w-11 rounded-full object-cover ring-1 ring-espresso/15" />
+        <span>
+          <span class="block font-display text-lg leading-none text-espresso">Urban Fragrance</span>
+          <span class="block text-[11px] text-espresso/60">Luxury scents, honest prices</span>
+        </span>
+      </a>
+      <button aria-label="Close menu" data-close-slideover class="w-9 h-9 rounded-full bg-espresso/10 flex items-center justify-center text-espresso hover:bg-espresso/20 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-4 space-y-2">
+      <a href="#collection" data-close-slideover class="flex items-center justify-between rounded-2xl px-4 py-3.5 hover:bg-espresso/5 transition">
+        <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-gold/25 text-gold-deep flex items-center justify-center text-lg">✦</span><span class="font-medium">Collection</span></span>
+        <svg class="w-4 h-4 text-espresso/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#why" data-close-slideover class="flex items-center justify-between rounded-2xl px-4 py-3.5 hover:bg-espresso/5 transition">
+        <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-gold/25 text-gold-deep flex items-center justify-center text-lg">₱</span><span class="font-medium">Why Urban</span></span>
+        <svg class="w-4 h-4 text-espresso/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" data-close-slideover class="flex items-center justify-between rounded-2xl px-4 py-3.5 hover:bg-espresso/5 transition">
+        <span class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-gold/25 text-gold-deep flex items-center justify-center text-lg">✉</span><span class="font-medium">Contact</span></span>
+        <svg class="w-4 h-4 text-espresso/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-espresso/10 bg-cream sticky bottom-0">
+      <a href="#collection" data-close-slideover class="block text-center px-5 py-3 rounded-full bg-espresso text-cream font-medium hover:bg-espresso-2 transition">Shop the collection · ₱239</a>
+    </div>
+  </aside>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative min-h-[100svh] flex items-center overflow-hidden pt-16 text-cream bg-cover bg-center" style="background-image:url('assets/hero-image.png')">
+    <!-- darkening overlay -->
+    <div class="absolute inset-0 bg-espresso/75"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-espresso/40 via-espresso/60 to-espresso"></div>
+
+    <div class="relative max-w-3xl mx-auto px-5 flex flex-col items-center text-center">
+      <div class="relative mb-8">
+        <div class="absolute inset-0 bg-gold/30 blur-3xl rounded-full scale-110"></div>
+        <img src="assets/logo.jpg" alt="Urban Fragrance logo" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover ring-1 ring-gold/40 shadow-2xl" />
+      </div>
+
+      <span class="inline-block text-xs tracking-[0.35em] text-gold mb-5">EAU DE PARFUM · INSPIRED BY THE ICONS</span>
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] text-cream drop-shadow-lg">
+        Luxury scents,<br /><span class="text-gold italic">honest</span> prices.
+      </h1>
+      <p class="mt-6 max-w-md text-cream-dim leading-relaxed">
+        Urban Fragrance recreates the world's most coveted designer perfumes into long-lasting Eau De Parfum, all for a flat 239 pesos. Smell unforgettable for less.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="#collection" class="px-7 py-3 rounded-full bg-gold text-espresso font-medium hover:bg-gold-soft transition">Explore the collection</a>
+        <a href="#why" class="px-7 py-3 rounded-full border border-cream/30 text-cream hover:border-cream transition">Why we're different</a>
+      </div>
+      <div class="mt-10 flex items-center justify-center gap-8 text-sm text-cream-dim">
+        <div><span class="block font-display text-3xl text-gold">6+</span>signature scents</div>
+        <div><span class="block font-display text-3xl text-gold">₱239</span>every bottle</div>
+        <div><span class="block font-display text-3xl text-gold">EDP</span>grade strength</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION ============ -->
+  <section id="collection" class="relative py-20 lg:py-28 overflow-hidden bg-espresso">
+    <svg class="hidden md:block absolute -left-12 top-40 w-36 text-gold opacity-[0.08] pointer-events-none" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="35" r="6"/><path d="M50 41c-10 8-14 20-14 32a14 14 0 0028 0c0-12-4-24-14-32z"/></svg>
+
+    <div class="relative max-w-[1500px] mx-auto px-6 lg:px-10">
+      <div class="text-center mb-14">
+        <h2 class="font-display text-4xl lg:text-5xl text-cream title-underline">The Collection</h2>
+        <p class="mt-6 text-cream-dim max-w-xl mx-auto">Every scent is benchmarked against a designer original. Here's how each one breaks down, note by note.</p>
+      </div>
+
+      <div id="card-grid" class="grid md:grid-cols-2 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY URBAN ============ -->
+  <section id="why" class="relative py-20 lg:py-28 bg-cream text-espresso border-y border-espresso/10 overflow-hidden">
+    <div class="max-w-[1500px] mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- left: heading block -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <span class="text-xs tracking-[0.4em] text-gold-deep">EST. URBAN · DAVAO</span>
+          <h2 class="mt-5 font-display text-4xl lg:text-6xl leading-[1.05] text-espresso">
+            Why the city<br />wears <span class="italic text-gold-deep">Urban</span>.
+          </h2>
+          <p class="mt-5 font-script text-3xl text-espresso/80 leading-none">smell expensive, spend sensibly</p>
+          <p class="mt-6 max-w-sm text-espresso/70 leading-relaxed text-sm">
+            We are not a knock-off counter. We study the greats, rebuild their character, and pour it into honest bottles for everyday wear.
+          </p>
+          <div class="mt-8 h-px w-24 bg-espresso/25"></div>
+        </div>
+
+        <!-- right: typeset list -->
+        <ol class="lg:col-span-7 divide-y divide-espresso/15 border-t border-espresso/15">
+          <li class="group flex gap-6 sm:gap-8 py-7 hover:pl-2 transition-all duration-300">
+            <span class="font-display text-4xl sm:text-5xl text-espresso/25 group-hover:text-gold-deep transition w-14 shrink-0 leading-none">01</span>
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl text-espresso">Built from designer DNA</h3>
+              <p class="mt-2 text-espresso/70 text-sm leading-relaxed max-w-md">Each scent is profiled against an icon, from Creed Aventus to LV Imagination, so the character you love is the character you get.</p>
+            </div>
+          </li>
+          <li class="group flex gap-6 sm:gap-8 py-7 hover:pl-2 transition-all duration-300">
+            <span class="font-display text-4xl sm:text-5xl text-espresso/25 group-hover:text-gold-deep transition w-14 shrink-0 leading-none">02</span>
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl text-espresso">One honest price</h3>
+              <p class="mt-2 text-espresso/70 text-sm leading-relaxed max-w-md">No tiers, no markups, no guilt. Every bottle in the lineup is a flat 239 pesos at full Eau De Parfum strength.</p>
+            </div>
+          </li>
+          <li class="group flex gap-6 sm:gap-8 py-7 hover:pl-2 transition-all duration-300">
+            <span class="font-display text-4xl sm:text-5xl text-espresso/25 group-hover:text-gold-deep transition w-14 shrink-0 leading-none">03</span>
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl text-espresso">Made to last the day</h3>
+              <p class="mt-2 text-espresso/70 text-sm leading-relaxed max-w-md">High concentration oils carry a scent from your morning commute to the last hour of the night, no constant reapplying.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="contact" class="relative pt-20 pb-10 overflow-hidden">
+    <!-- soft glow -->
+    <div class="absolute left-1/2 -translate-x-1/2 top-6 w-72 h-72 bg-gold/10 blur-3xl rounded-full pointer-events-none"></div>
+
+    <div class="relative max-w-2xl mx-auto px-6 text-center">
+      <img src="assets/logo.jpg" alt="Urban Fragrance logo" class="mx-auto h-16 w-16 rounded-full object-cover ring-1 ring-gold/40 shadow-lg" />
+      <h3 class="mt-5 font-display text-3xl tracking-wide text-gold">URBAN FRAGRANCE</h3>
+      <p class="mt-2 font-script text-2xl text-cream-dim leading-none">smell expensive, spend sensibly</p>
+
+      <!-- socials -->
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook · Urban Frags"
+          class="group w-12 h-12 rounded-full bg-gold/10 ring-1 ring-gold/25 flex items-center justify-center text-gold hover:bg-gold hover:text-espresso hover:-translate-y-1 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@urban.frags" target="_blank" rel="noopener" aria-label="TikTok · urban.frags"
+          class="group w-12 h-12 rounded-full bg-gold/10 ring-1 ring-gold/25 flex items-center justify-center text-gold hover:bg-gold hover:text-espresso hover:-translate-y-1 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16.5 5.5a4.6 4.6 0 01-2.3-2.5h-2.5v11.6a2.3 2.3 0 11-2.3-2.3c.24 0 .47.04.7.1V7.4a5 5 0 00-.7-.05A5.05 5.05 0 109.4 17.4a5.05 5.05 0 005.05-5.05V8.6a7 7 0 003.55.96V7.06a4.6 4.6 0 01-1.5-.26z"/></svg>
+        </a>
+        <a href="https://instagram.com/urban.frags" target="_blank" rel="noopener" aria-label="Instagram · urban.frags"
+          class="group w-12 h-12 rounded-full bg-gold/10 ring-1 ring-gold/25 flex items-center justify-center text-gold hover:bg-gold hover:text-espresso hover:-translate-y-1 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 1.8c-3.15 0-3.52.01-4.76.07-.92.04-1.42.2-1.75.33-.44.17-.75.37-1.08.7-.33.33-.53.64-.7 1.08-.13.33-.29.83-.33 1.75-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.92.2 1.42.33 1.75.17.44.37.75.7 1.08.33.33.64.53 1.08.7.33.13.83.29 1.75.33 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.92-.04 1.42-.2 1.75-.33.44-.17.75-.37 1.08-.7.33-.33.53-.64.7-1.08.13-.33.29-.83.33-1.75.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.92-.2-1.42-.33-1.75a2.9 2.9 0 00-.7-1.08 2.9 2.9 0 00-1.08-.7c-.33-.13-.83-.29-1.75-.33-1.24-.06-1.61-.07-4.76-.07zm0 3.06a4.98 4.98 0 110 9.96 4.98 4.98 0 010-9.96zm0 8.21a3.23 3.23 0 100-6.46 3.23 3.23 0 000 6.46zm6.34-8.41a1.16 1.16 0 11-2.32 0 1.16 1.16 0 012.32 0z"/></svg>
+        </a>
+      </div>
+      <p class="mt-4 text-cream-dim/70 text-xs tracking-wide">@urban.frags · Urban Frags on Facebook</p>
+
+      <div class="mx-auto mt-10 mb-6 h-px w-full max-w-xs bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+      <p class="text-cream-dim/50 text-xs">© 2026 Urban Fragrance. Brand names referenced belong to their respective owners, used for scent comparison only.</p>
+    </div>
+  </footer>
+
+  <!-- ============ DATA + RENDER ============ -->
+  <script>
+    // Note-to-color map (themed accents for scent bars)
+    const NOTE_COLORS = {
+      Fruity: '#f0633a', Sweet: '#e0455a', Woody: '#7a5230', Leather: '#5b3f2e',
+      Citrus: '#e7d04a', Vanilla: '#efe2a8', Aromatic: '#3fa985', Green: '#3f9a3f',
+      'Fresh Spicy': '#7cc24a', Amber: '#c8762a', 'White Floral': '#dcd6c4',
+      Lavender: '#b9a6d6', Powdery: '#d8c3a8', Patchouli: '#7a7a3a', Musk: '#cbb89a',
+      Marine: '#3f86b3', Spicy: '#c1452f',
+    };
+
+    const FRAGRANCES = [
+      {
+        name: 'Kingsman', img: 'assets/fragrances/kingsman.png',
+        inspired: 'Creed Aventus', type: 'Eau De Parfum', price: 239,
+        notes: [
+          { label: 'Fruity', pct: 95 }, { label: 'Sweet', pct: 78 },
+          { label: 'Woody', pct: 62 }, { label: 'Leather', pct: 52 },
+          { label: 'Citrus', pct: 40 },
+        ],
+      },
+      {
+        name: 'Pulse Noir', img: 'assets/fragrances/pulse-noir.png',
+        inspired: 'Versace Eros', type: 'Eau De Parfum', price: 239,
+        notes: [
+          { label: 'Vanilla', pct: 92 }, { label: 'Aromatic', pct: 80 },
+          { label: 'Green', pct: 70 }, { label: 'Fresh Spicy', pct: 55 },
+          { label: 'Amber', pct: 45 },
+        ],
+      },
+      {
+        name: 'Liberty', img: 'assets/fragrances/liberty.png',
+        inspired: 'YSL Libre', type: 'Eau De Parfum', price: 239,
+        notes: [
+          { label: 'Vanilla', pct: 93 }, { label: 'White Floral', pct: 76 },
+          { label: 'Lavender', pct: 64 }, { label: 'Citrus', pct: 50 },
+          { label: 'Sweet', pct: 42 },
+        ],
+      },
+      {
+        name: 'Fresh Tide', img: 'assets/fragrances/fresh-tide.png',
+        inspired: 'CK One', type: 'Eau De Toilette', price: 239,
+        notes: [
+          { label: 'Citrus', pct: 96 }, { label: 'Green', pct: 74 },
+          { label: 'Woody', pct: 58 }, { label: 'Powdery', pct: 46 },
+          { label: 'White Floral', pct: 34 },
+        ],
+      },
+      {
+        name: 'Zenith Bleu', img: 'assets/fragrances/zenith blue.png',
+        inspired: 'LV Imagination', type: 'Eau De Parfum', price: 239,
+        notes: [
+          { label: 'Citrus', pct: 94 }, { label: 'Green', pct: 80 },
+          { label: 'Woody', pct: 60 }, { label: 'Powdery', pct: 44 },
+          { label: 'White Floral', pct: 32 },
+        ],
+      },
+      {
+        // No reference screenshot provided — dummy profile
+        name: 'Prestige', img: 'assets/fragrances/prestige.png',
+        inspired: 'Designer Original', type: 'Eau De Parfum', price: 239,
+        notes: [
+          { label: 'Amber', pct: 90 }, { label: 'Woody', pct: 72 },
+          { label: 'Spicy', pct: 60 }, { label: 'Musk', pct: 48 },
+          { label: 'Vanilla', pct: 38 },
+        ],
+      },
+    ];
+
+    const colorFor = (label) => NOTE_COLORS[label] || '#e8b563';
+
+    function scentRows(notes) {
+      return notes.map(n => `
+        <div class="scent-row">
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-cream-dim">${n.label}</span>
+            <span class="text-cream-dim/60">${n.pct}%</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-cream/10 overflow-hidden">
+            <div class="scent-fill h-full rounded-full" style="--w:${n.pct}%; background:${colorFor(n.label)}"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    function card(f) {
+      return `
+      <article class="group relative rounded-3xl bg-espresso-2/70 border border-gold/15 p-6 flex gap-5 sm:gap-6 hover:border-gold/45 transition shadow-lg">
+        <div class="relative w-24 sm:w-28 shrink-0 flex items-center justify-center">
+          <div class="absolute inset-x-2 bottom-4 h-24 bg-gold/15 blur-2xl rounded-full"></div>
+          <img src="${f.img}" alt="Urban Fragrance ${f.name}" class="relative max-h-56 w-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col">
+          <h3 class="font-display text-2xl sm:text-3xl text-cream leading-none">${f.name}</h3>
+          <p class="mt-1 text-sm text-cream-dim">Inspired by <span class="text-gold">${f.inspired}</span></p>
+          <p class="text-[11px] tracking-widest text-cream-dim/60 mt-1">${f.type.toUpperCase()}</p>
+          <div class="mt-4 space-y-2.5">${scentRows(f.notes)}</div>
+        </div>
+      </article>`;
+    }
+
+    document.getElementById('card-grid').innerHTML = FRAGRANCES.map(card).join('');
+
+    // Reveal scent bars on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.scent-row').forEach(el => io.observe(el));
+
+    // Mobile slideover nav
+    const slideover = document.getElementById('slideover');
+    const backdrop = document.getElementById('nav-backdrop');
+    const openNav = () => {
+      slideover.classList.remove('-translate-x-full');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    };
+    const closeNav = () => {
+      slideover.classList.add('-translate-x-full');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    };
+    document.getElementById('hamburger').addEventListener('click', openNav);
+    document.querySelectorAll('[data-close-slideover]').forEach(el => el.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+
+    // Nav: condense pill on scroll
+    const navEl = document.getElementById('nav');
+    const onScroll = () => navEl.classList.toggle('scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Nav: scrollspy active link
+    const spyLinks = document.querySelectorAll('.nav-link[data-spy]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          spyLinks.forEach(l => l.classList.toggle('is-active', l.dataset.spy === e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', 'collection', 'why', 'contact'].forEach(id => {
+      const sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  </script>
+</body>
+</html>
